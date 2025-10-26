@@ -1,0 +1,36 @@
+<%= form_with(model: idea) do |form| %>
+  <% if idea.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(idea.errors.count, "error") %> prohibited this idea from being saved:</h2>
+
+      <ul>
+        <% idea.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <section class="bg-slate-700 h-lg w-lg text-white p-5 rounded-md m-auto  shadow-blue-950">
+      <div>
+      <%= form.label :title, class: "text-2xl font-medium text-white" %>
+      <br>
+      <%= form.text_field :title, class: "border border-slate-800 w-xs  bg-slate-500  text-slate-200  focus:outline-none sm:text-sm/6" %>
+    </div>
+
+    <div>
+      <%= form.label :description, class: "text-2xl font-medium text-white" %>
+      <br>
+      <%= form.textarea :description, class: "border border-slate-800 w-xs  bg-slate-500  text-slate-200  focus:outline-none sm:text-sm/6" %>
+    </div>
+
+    <div>
+      <%= form.label :featured_image, class: "text-2xl font-medium text-white" %>
+      <%= form.file_field :featured_image, accept: "image/*", class: "border border-slate-800 w-xs  bg-slate-500  text-slate-200  focus:outline-none sm:text-sm/6" %>
+    </div>
+
+    <div>
+      <%= form.submit class: "bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition" %>
+    </div>
+  </section>
+  
+<% end %>
